@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Windows 11</title>
+    <style>
+        :root {
+            --taskbar-bg: rgba(243, 243, 243, 0.85);
+            --start-bg: rgba(243, 243, 243, 0.92);
+            --mica: blur(30px) saturate(150%);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; cursor: default; user-select: none; }
+        
+        body { 
+            background: url('https://4kwallpapers.com/images/wallpapers/windows-11-stock-official-blue-background-3840x2160-5630.jpg') center/cover no-repeat fixed;
+            height: 100vh; overflow: hidden;
+        }
+
+        /* GÖREV ÇUBUĞU - ORİJİNAL MERKEZİ TASARIM */
+        .taskbar {
+            position: fixed; bottom: 0; width: 100%; height: 48px;
+            background: var(--taskbar-bg); backdrop-filter: var(--mica);
+            display: flex; justify-content: center; align-items: center; z-index: 10000;
+            border-top: 1px solid rgba(0,0,0,0.05);
+        }
+        .task-icons { display: flex; align-items: center; gap: 2px; }
+        .task-icons img { 
+            width: 40px; height: 40px; padding: 6px; border-radius: 4px; 
+            transition: all 0.2s cubic-bezier(0.1, 0.9, 0.2, 1); 
+        }
+        .task-icons img:hover { background: rgba(255,255,255,0.7); transform: scale(1.1); }
+        .task-icons img:active { transform: scale(0.9); }
+
+        /* BAŞLAT MENÜSÜ - ORİJİNAL ANİMASYONLU */
+        #startMenu {
+            position: fixed; bottom: -650px; left: 50%; transform: translateX(-50%);
+            width: 520px; height: 580px; background: var(--start-bg);
+            backdrop-filter: var(--mica); border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.4); box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+            transition: bottom 0.4s cubic-bezier(0.1, 0.9, 0.2, 1); z-index: 9999;
+            padding: 35px;
+        }
+        #startMenu.active { bottom: 60px; }
+        .search-bar { width: 100%; padding: 10px 15px; border-radius: 20px; border: 1px solid rgba(0,0,0,0.1); background: #fff; margin-bottom: 30px; outline: none; font-size: 13px; }
+
+        /* MASAÜSTÜ İKONLARI */
+        .desktop { height: 100vh; padding: 15px; display: flex; flex-direction: column; gap: 10px; align-content: flex-start; flex-wrap: wrap; }
+        .icon { 
+            width: 84px; height: 90px; text-align: center; color: white; padding: 10px; border-radius: 4px; 
+            transition: 0.1s; display: flex; flex-direction: column; align-items: center;
+        }
+        .icon:hover { background: rgba(255,255,255,0.15); }
+        .icon img { width: 44px; margin-bottom: 6px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+        .icon span { font-size: 11px; text-shadow: 1px 1px 2px rgba(0,0,0,0.8); white-space: nowrap; }
+
+        /* SAAT VE DURUM */
+        .system-tray { position: absolute; right: 12px; display: flex; align-items: center; gap: 15px; font-size: 12px; color: #333; }
+        .time-date { text-align: right; line-height: 1.2; }
+    </style>
+</head>
+<body onclick="closeStart()">
+
+    <div class="desktop">
+        <div class="icon" onclick="openApp('https://www.xbox.com/tr-TR/play')">
+            <img src="https://img.icons8.com/color/512/monitor.png">
+            <span>Bu Bilgisayar</span>
+        </div>
+        <div class="icon" onclick="openApp('https://www.microsoft.com/tr-tr/store/apps')">
+            <img src="https://img.icons8.com/color/512/microsoft-store.png">
+            <span>Store</span>
+        </div>
+    </div>
+
+    <div id="startMenu" onclick="event.stopPropagation()">
+        <input type="text" class="search-bar" placeholder="Uygulama, ayar ve belge arayın">
+        <p style="font-size: 12px; font-weight: 600; color: #555; margin-bottom: 20px;">Sabitlenenler</p>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; text-align: center;">
+            <div onclick="openApp('https://www.playstation.com/tr-tr/sign-in/')"><img src="https://img.icons8.com/color/512/playstation.png" width="44"><br><small>PS5</small></div>
+            <div onclick="openApp('https://www.xbox.com/tr-TR/play/games/grand-theft-auto-v/BP9BNKKC99D5')"><img src="https://img.icons8.com/color/512/grand-theft-auto-v.png" width="44"><br><small>GTA V</small></div>
+            <div onclick="openApp('https://www.microsoft.com/tr-tr/edge')"><img src="https://img.icons8.com/color/512/microsoft-edge.png" width="44"><br><small>Edge</small></div>
+        </div>
+    </div>
+
+    <div class="taskbar" onclick="event.stopPropagation()">
+        <div class="task-icons">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/8/87/Windows_logo_-_2021.svg" onclick="toggleStart()">
+            <img src="https://img.icons8.com/color/512/search--v1.png">
+            <img src="https://img.icons8.com/color/512/microsoft-edge.png" onclick="openApp('https://www.bing.com')">
+            <img src="https://img.icons8.com/color/512/folder-invoices--v1.png">
+            <img src="https://img.icons8.com/color/512/microsoft-store.png" onclick="openApp('https://www.microsoft.com/tr-tr/store/apps')">
+        </div>
+        
+        <div class="system-tray">
+            <span>🌙</span><span>📶</span>
+            <div class="time-date"><div id="clock"></div><div id="date"></div></div>
+        </div>
+    </div>
+
+    <script>
+        function toggleStart() { document.getElementById('startMenu').classList.toggle('active'); }
+        function closeStart() { document.getElementById('startMenu').classList.remove('active'); }
+        function openApp(url) { window.open(url, '_blank'); closeStart(); }
+        
+        function updateClock() {
+            const now = new Date();
+            document.getElementById('clock').innerText = now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+            document.getElementById('date').innerText = now.toLocaleDateString();
+        }
+        setInterval(updateClock, 1000); updateClock();
+    </script>
+</body>
+</html>
